@@ -3,7 +3,6 @@ import { ArrowDownToLine } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { DOWNLOAD_URL } from '@/lib/content'
-import { icons, type IconName, type Tone } from '@/lib/icons'
 import { cn, cop } from '@/lib/utils'
 
 export function Logo({ className }: { className?: string }) {
@@ -50,63 +49,63 @@ export function SectionHeading({
   )
 }
 
-export function Section({ className, children, ...props }: ComponentProps<'section'>) {
+/** Sección de contenido. Con `ruled`, una regla fina a todo el ancho la separa de la anterior. */
+export function Section({ className, children, ruled, ...props }: ComponentProps<'section'> & { ruled?: boolean }) {
   return (
-    <section className={cn('mx-auto w-full max-w-6xl px-6 py-24 md:px-8 md:py-32', className)} {...props}>
-      {children}
-    </section>
+    <div className={cn(ruled && 'border-t border-hair')}>
+      <section className={cn('mx-auto w-full max-w-6xl px-6 py-24 md:px-8 md:py-28', className)} {...props}>
+        {children}
+      </section>
+    </div>
   )
 }
 
 
-const TONES: Record<Tone, { bg: string; fg: string }> = {
-  brass: { bg: 'bg-[#2b2a22]', fg: 'text-brass' },
-  sky: { bg: 'bg-[#1f2a33]', fg: 'text-sky' },
-  moss: { bg: 'bg-[#23302a]', fg: 'text-moss' },
-  rose: { bg: 'bg-[#2a2530]', fg: 'text-rose' },
-  slate: { bg: 'bg-surface-hi', fg: 'text-mist' },
-}
-
-export function CategoryIcon({ icon, tone, size = 'md' }: { icon: IconName; tone: Tone; size?: 'md' | 'lg' }) {
-  const Icon = icons[icon]
-  return (
-    <span
-      className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full',
-        TONES[tone].bg,
-        size === 'lg' ? 'size-11' : 'size-10',
-      )}
-    >
-      <Icon className={cn('size-[18px]', TONES[tone].fg)} strokeWidth={2} aria-hidden="true" />
-    </span>
-  )
-}
-
-export function MovementRow({
+/**
+ * Una línea de la libreta: hora, concepto, valor y saldo corrido.
+ * Es el formato que se repite en toda la página (escenario, entrada rápida).
+ */
+export function LedgerRow({
+  time,
   title,
   detail,
   amount,
-  icon,
-  tone,
+  moved,
+  balance,
   className,
 }: {
+  time?: string
   title: string
   detail: string
   amount: number
-  icon: IconName
-  tone: Tone
+  /** Transferencia entre cuentas propias: se muestra sin signo y no cambia el saldo total. */
+  moved?: number
+  balance?: number
   className?: string
 }) {
   return (
-    <div className={cn('flex items-center gap-3', className)}>
-      <CategoryIcon icon={icon} tone={tone} />
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-[15px] font-semibold">{title}</div>
-        <div className="truncate text-xs text-slate">{detail}</div>
-      </div>
-      <div className={cn('tabular text-[15px] font-semibold', amount > 0 && 'text-moss')}>
-        {cop(amount, { sign: true })}
-      </div>
+    <div
+      className={cn(
+        'grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-hair py-3.5 last:border-b-0',
+        className,
+      )}
+    >
+      <span className="tabular w-11 text-[13px] text-slate">{time ?? ''}</span>
+      <span className="min-w-0">
+        <span className="block truncate font-medium">{title}</span>
+        <span className="block truncate text-[13px] text-slate">{detail}</span>
+      </span>
+      <span className="text-right">
+        <span
+          className={cn(
+            'display tabular block text-[19px] leading-tight',
+            moved !== undefined ? 'text-mist' : amount > 0 ? 'text-moss' : 'text-bone',
+          )}
+        >
+          {moved !== undefined ? cop(moved) : cop(amount, { sign: true })}
+        </span>
+        {balance !== undefined && <span className="tabular block text-[12px] text-slate">saldo {cop(balance)}</span>}
+      </span>
     </div>
   )
 }

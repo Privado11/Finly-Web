@@ -10,7 +10,7 @@ const ease = [0.2, 0.8, 0.2, 1] as const
 
 export function TransfersAndReview() {
   return (
-    <Section aria-label="Transferencias y revisión" className="grid gap-5 lg:grid-cols-2">
+    <Section aria-label="Transferencias y revisión" ruled className="grid gap-x-20 gap-y-20 lg:grid-cols-2">
       <TransferCard />
       <ReviewCard />
     </Section>
@@ -25,9 +25,9 @@ function TransferCard() {
   const merged = inView || reduce
 
   return (
-    <article className="flex flex-col rounded-[1.75rem] border border-hair bg-surface p-7 md:p-9">
-      <h2 className="display text-[2.1rem] leading-[1.08]">Tus transferencias no cuentan como gasto</h2>
-      <p className="mt-4 leading-relaxed text-mist">
+    <article className="flex flex-col">
+      <h2 className="display max-w-[16ch] text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.06]">Tus transferencias no cuentan como gasto</h2>
+      <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-mist">
         Cuando pasas plata de una cuenta tuya a otra llegan dos avisos: uno que sale y otro que entra. Finly los une en
         una sola transferencia, y tus gastos del mes quedan limpios.
       </p>
@@ -45,7 +45,7 @@ function TransferCard() {
               initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5, ease }}
-              className="rounded-2xl bg-ink p-5"
+              className="rounded-2xl border border-hair bg-surface p-5"
             >
               <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3">
                 <Account label="Sale de" name="Bancolombia" />
@@ -70,7 +70,7 @@ function Notice({ text }: { text: string }) {
 
 function Account({ label, name }: { label: string; name: string }) {
   return (
-    <div className="min-w-[8rem] flex-1 rounded-xl bg-surface px-4 py-3">
+    <div className="min-w-[8rem] flex-1 rounded-xl bg-surface-hi px-4 py-3">
       <div className="text-xs text-slate">{label}</div>
       <div className="font-semibold">{name}</div>
     </div>
@@ -84,9 +84,9 @@ function ReviewCard() {
   const [state, setState] = useState<ReviewState>('pending')
 
   return (
-    <article className="flex flex-col rounded-[1.75rem] border border-hair bg-surface p-7 md:p-9">
-      <h2 className="display text-[2.1rem] leading-[1.08]">Lo dudoso te espera en Por revisar</h2>
-      <p className="mt-4 leading-relaxed text-mist">
+    <article className="flex flex-col">
+      <h2 className="display max-w-[16ch] text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.06]">Lo dudoso te espera en Por revisar</h2>
+      <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-mist">
         Finly no adivina. Si no reconoce la cuenta o el texto es confuso, te deja el movimiento listo para confirmar con
         un toque, y te dice por qué.
       </p>
@@ -130,7 +130,7 @@ function ReviewCard() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="flex items-center gap-4 rounded-2xl bg-ink p-5"
+              className="flex items-center gap-4 rounded-2xl border border-hair bg-surface p-5"
             >
               <span className="inline-flex size-10 items-center justify-center rounded-full bg-moss/15 text-moss">
                 <Check className="size-5" aria-hidden="true" />

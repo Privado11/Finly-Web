@@ -7,7 +7,7 @@ Página de presentación de **Finly**, la app Android de finanzas personales que
 - **React 19 + TypeScript**, empaquetado con **Vite**
 - **Tailwind CSS v4** (tokens en `src/index.css`)
 - **shadcn/ui** (estilo new-york) sobre **Radix UI**: `button`, `card`, `accordion`, `tabs`, `sheet`, `input`, `chart`
-- **Motion** para la demostración animada del teléfono y las transiciones
+- **Motion** para el escenario de captura (aviso → Finly decide → libreta) y las transiciones
 - **Recharts** para los gráficos (con el `ChartContainer` de shadcn)
 - **Lucide** para los íconos
 - Fuentes **Fraunces** e **Inter** servidas desde el propio sitio (Fontsource), sin depender de Google Fonts
@@ -24,6 +24,10 @@ npm run lint      # oxlint
 
 `dist/` es un sitio estático: se puede subir tal cual a Netlify, Vercel, Cloudflare Pages o GitHub Pages. `base: './'` en `vite.config.ts` hace que funcione también dentro de una subcarpeta.
 
+## Diseño
+
+El plan de diseño (paleta, tipografía, layout, principios y la revisión contra lo genérico) está en [`docs/DESIGN.md`](docs/DESIGN.md).
+
 ## Estructura
 
 ```
@@ -37,7 +41,7 @@ src/
     utils.ts                cn() y formato de pesos colombianos
   components/
     ui/                     Componentes shadcn/ui
-    finly-ui.tsx            Logo, botón de descarga, títulos de sección, filas de movimientos
+    finly-ui.tsx            Logo, botón de descarga, secciones y la fila de libreta (LedgerRow)
     sections/               Una sección de la página por archivo
 ```
 
@@ -50,6 +54,6 @@ src/
 ## Accesibilidad y rendimiento
 
 - Navegable con teclado, con foco visible y enlace "Saltar al contenido".
-- Respeta "reducir movimiento" del sistema: la demo del teléfono se muestra quieta.
+- Respeta "reducir movimiento" del sistema: el escenario de captura se muestra quieto.
 - Los gráficos tienen descripción para lectores de pantalla.
-- La demo del teléfono solo se anima mientras está en pantalla.
+- El escenario de captura solo se anima mientras está en pantalla.

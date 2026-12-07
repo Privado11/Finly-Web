@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react'
 
 import { Hero } from '@/components/sections/hero'
-import { HowItWorks } from '@/components/sections/how-it-works'
 import { Faq, FinalCta, Privacy, SiteFooter } from '@/components/sections/privacy-faq-cta'
 import { QuickEntry } from '@/components/sections/quick-entry'
 import { SiteHeader } from '@/components/sections/site-header'
@@ -22,9 +21,8 @@ export default function App() {
       <SiteHeader />
       <main id="contenido">
         <Hero />
-        <HowItWorks />
         <QuickEntry />
-        <Suspense fallback={<div id="graficos" className="min-h-[900px] border-y border-hair bg-ink-raised" />}>
+        <Suspense fallback={<div id="graficos" className="min-h-[880px]" />}>
           <Charts />
         </Suspense>
         <TransfersAndReview />

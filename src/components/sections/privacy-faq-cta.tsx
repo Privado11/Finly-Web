@@ -1,81 +1,94 @@
-import { Filter, Fingerprint, Smartphone, WifiOff, type LucideIcon } from 'lucide-react'
+import { ArrowDownToLine } from 'lucide-react'
 
-import { DownloadButton, Logo, Section, SectionHeading } from '@/components/finly-ui'
+import { Logo, Section, SectionHeading } from '@/components/finly-ui'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { faqs } from '@/lib/content'
+import { DOWNLOAD_URL, faqs } from '@/lib/content'
 
 const YEAR = new Date().getFullYear()
 
-const promises: { icon: LucideIcon; title: string; body: string }[] = [
-  { icon: Smartphone, title: 'Solo las apps que eliges', body: 'Activas y quitas bancos cuando quieras, desde la misma app.' },
-  { icon: Filter, title: 'Filtro antes de enviar', body: 'Códigos, claves temporales y publicidad nunca salen de tu teléfono.' },
-  { icon: Fingerprint, title: 'Se abre con tu huella', body: 'Y ocultas los saldos con un toque si alguien mira tu pantalla.' },
-  { icon: WifiOff, title: 'Funciona sin señal', body: 'Lo que registras se guarda en el teléfono y sube solo cuando hay conexión.' },
+const promises: { title: string; body: string }[] = [
+  { title: 'Solo las apps que eliges', body: 'Activas y quitas bancos cuando quieras, desde la misma app.' },
+  { title: 'Filtro antes de enviar', body: 'Códigos, claves temporales y publicidad nunca salen de tu teléfono.' },
+  { title: 'Se abre con tu huella', body: 'Y ocultas los saldos con un toque si alguien mira tu pantalla.' },
+  { title: 'Funciona sin señal', body: 'Lo que registras se guarda en el teléfono y sube cuando hay conexión.' },
 ]
 
 export function Privacy() {
   return (
-    <div className="border-t border-hair">
-      <Section id="privacidad" aria-labelledby="privacidad-titulo" className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading
-          id="privacidad-titulo"
-          title="Tu plata, tus reglas"
-          lead="Finly lee lo mínimo para hacer su trabajo y te deja ver y decidir qué pasa con cada aviso."
-        />
-        <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-          {promises.map(({ icon: Icon, title, body }) => (
-            <li key={title}>
-              <Icon className="size-6 text-brass" strokeWidth={1.8} aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-              <p className="mt-2 leading-relaxed text-mist">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    </div>
+    <Section id="privacidad" aria-labelledby="privacidad-titulo" ruled>
+      <SectionHeading
+        id="privacidad-titulo"
+        title="Tu plata, tus reglas"
+        lead="Finly lee lo mínimo para hacer su trabajo y te deja ver y decidir qué pasa con cada aviso."
+      />
+      <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {promises.map(({ title, body }) => (
+          <li key={title} className="border-t-2 border-brass pt-6">
+            <h3 className="text-lg font-semibold">{title}</h3>
+            <p className="mt-2 leading-relaxed text-mist">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }
 
 export function Faq() {
   return (
-    <div className="border-t border-hair bg-ink-raised">
-      <Section id="preguntas" aria-labelledby="preguntas-titulo" className="max-w-3xl">
-        <SectionHeading id="preguntas-titulo" title="Preguntas frecuentes" />
-        <Accordion type="single" collapsible className="mt-10">
-          {faqs.map((faq) => (
-            <AccordionItem key={faq.q} value={faq.q}>
-              <AccordionTrigger>{faq.q}</AccordionTrigger>
-              <AccordionContent className="text-base leading-relaxed">{faq.a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </Section>
-    </div>
+    <Section
+      id="preguntas"
+      aria-labelledby="preguntas-titulo"
+      ruled
+      className="grid gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]"
+    >
+      <div>
+        <SectionHeading id="preguntas-titulo" title="Lo que suelen preguntar" className="lg:sticky lg:top-28" />
+      </div>
+      <Accordion type="single" collapsible className="border-t border-hair">
+        {faqs.map((faq) => (
+          <AccordionItem key={faq.q} value={faq.q}>
+            <AccordionTrigger>{faq.q}</AccordionTrigger>
+            <AccordionContent className="text-base leading-relaxed">{faq.a}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </Section>
   )
 }
 
+/** La única banda de color pleno: el latón de la marca, con texto tinta. */
 export function FinalCta() {
   return (
-    <Section id="descargar" aria-labelledby="descargar-titulo" className="text-center md:py-40">
-      <h2 id="descargar-titulo" className="display mx-auto max-w-[14ch] text-[clamp(2.75rem,6vw,5.25rem)] leading-[1] tracking-[-0.028em]">
-        Deja de anotar. Empieza a entender.
-      </h2>
-      <p className="mx-auto mt-6 max-w-[46ch] text-lg text-mist md:text-xl">
-        Instala Finly, activa tus bancos y deja que el próximo aviso se registre solo.
-      </p>
-      <div className="mt-10 flex justify-center">
-        <DownloadButton size="lg" />
+    <section id="descargar" aria-labelledby="descargar-titulo" className="bg-brass text-on-brass">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-24 md:px-8 md:py-32 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-end">
+        <h2 id="descargar-titulo" className="display text-[clamp(2.75rem,5.6vw,4.75rem)] leading-[0.98] tracking-[-0.03em]">
+          Deja de anotar.
+          <br />
+          Empieza a entender.
+        </h2>
+        <div>
+          <p className="max-w-[36ch] text-lg leading-relaxed text-on-brass/80">
+            Instala Finly, activa tus bancos y deja que el próximo aviso se anote solo.
+          </p>
+          <a
+            href={DOWNLOAD_URL}
+            className="mt-8 inline-flex h-14 items-center gap-2.5 rounded-full bg-ink px-8 text-base font-semibold text-bone transition-colors hover:bg-ink-deep focus-visible:outline-ink"
+          >
+            <ArrowDownToLine className="size-5" aria-hidden="true" />
+            Descargar para Android
+          </a>
+        </div>
       </div>
-    </Section>
+    </section>
   )
 }
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-hair">
+    <footer>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-slate md:px-8">
         <span className="flex items-center gap-4">
-          <Logo className="scale-90 text-bone" />
+          <Logo className="text-bone" />
           Hecho en Colombia
         </span>
         <span>© {YEAR} Finly</span>
