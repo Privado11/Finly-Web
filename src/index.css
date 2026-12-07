@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces/standard.css";
+
+/*
+ * Finly — tokens de marca (los mismos de la app Android: core/designsystem/theme/Color.kt).
+ * Tinta de fondo, latón como acento, musgo = ingresos, arcilla = gastos.
+ * Las variables shadcn (--background, --primary…) apuntan a estos tokens.
+ */
+:root {
+  --ink: #12161b;
+  --ink-deep: #0c0f13;
+  --ink-raised: #151a20;
+  --surface: #1a2028;
+  --surface-hi: #212a34;
+  --hair: #2a323c;
+  --bone: #eeeae1;
+  --mist: #b9bec6;
+  --slate: #8b93a0;
+  --brass: #c9a667;
+  --brass-soft: #8a7548;
+  --on-brass: #1a1305;
+  --moss: #7fa07a;
+  --clay: #be7b62;
+  --sky: #6f9fb8;
+  --iris: #8c7bb8;
+  --rose: #b8869f;
+
+  --radius: 1.25rem;
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --card: var(--surface);
+  --card-foreground: var(--bone);
+  --popover: var(--surface-hi);
+  --popover-foreground: var(--bone);
+  --primary: var(--brass);
+  --primary-foreground: var(--on-brass);
+  --secondary: var(--surface-hi);
+  --secondary-foreground: var(--bone);
+  --muted: var(--surface);
+  --muted-foreground: var(--mist);
+  --accent: var(--surface-hi);
+  --accent-foreground: var(--bone);
+  --destructive: #ff6b6b;
+  --border: var(--hair);
+  --input: var(--hair);
+  --ring: var(--brass);
+
+  --chart-1: var(--brass);
+  --chart-2: var(--iris);
+  --chart-3: var(--sky);
+  --chart-4: var(--rose);
+  --chart-5: var(--clay);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-ink-raised: var(--ink-raised);
+  --color-surface: var(--surface);
+  --color-surface-hi: var(--surface-hi);
+  --color-hair: var(--hair);
+  --color-bone: var(--bone);
+  --color-mist: var(--mist);
+  --color-slate: var(--slate);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+  --color-on-brass: var(--on-brass);
+  --color-moss: var(--moss);
+  --color-clay: var(--clay);
+  --color-sky: var(--sky);
+  --color-iris: var(--iris);
+  --color-rose: var(--rose);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brass) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titulares: Fraunces con eje óptico alto, apretado. */
+@utility display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
